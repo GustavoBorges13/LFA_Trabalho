@@ -9,6 +9,8 @@ import javax.swing.table.TableColumn; // Import necessário para ajustar largura
 import java.awt.*;
 import java.awt.datatransfer.StringSelection;
 import java.io.File;
+import java.io.FileWriter;  // Necessário para salvar o arquivo
+import java.io.PrintWriter; // Necessário para escrever no arquivo
 import java.nio.file.Files;
 import java.util.*;
 import java.util.List;
@@ -28,7 +30,7 @@ public class InterfaceGUI extends JFrame {
 
     public InterfaceGUI() {
         setTitle("Simulador LFA - DFA/NFA/ε-NFA");
-        setSize(950, 650);
+        setSize(1000, 700); // Aumentei um pouco para caber o novo botão
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
@@ -39,6 +41,11 @@ public class InterfaceGUI extends JFrame {
         
         JButton btnAutomato = new JButton("1. Carregar Autômato");
         JButton btnStrings = new JButton("2. Carregar Strings");
+        
+        // Novo botão para salvar o arquivo txt exigido no enunciado
+        JButton btnSalvar = new JButton("3. Salvar Saída");
+        btnSalvar.setForeground(new Color(0, 153, 255)); // Verde escuro para destacar
+        
         JButton btnReset = new JButton("Resetar");
         btnReset.setForeground(new Color(200, 50, 50));
 
@@ -58,6 +65,8 @@ public class InterfaceGUI extends JFrame {
         toolBar.add(btnAutomato);
         toolBar.addSeparator();
         toolBar.add(btnStrings);
+        toolBar.addSeparator();
+        toolBar.add(btnSalvar); // Adiciona o botão de salvar na barra
         toolBar.addSeparator();
         toolBar.add(btnReset);
         
@@ -155,6 +164,39 @@ public class InterfaceGUI extends JFrame {
                     
                 } catch (Exception ex) {
                     JOptionPane.showMessageDialog(this, "Erro: " + ex.getMessage());
+                }
+            }
+        });
+        
+        // Lógica do botão Salvar Saída
+        btnSalvar.addActionListener(e -> {
+            String log = areaLogResultados.getText();
+            if (log.isEmpty() || !log.contains("->")) {
+                JOptionPane.showMessageDialog(this, "Não há resultados para salvar ainda.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            JFileChooser fc = new JFileChooser(new File("."));
+            fc.setDialogTitle("Salvar Arquivo de Saída");
+            fc.setSelectedFile(new File("saida_resultados.txt")); // Nome sugerido
+
+            if (fc.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+                try {
+                    File file = fc.getSelectedFile();
+                    PrintWriter writer = new PrintWriter(new FileWriter(file));
+                    
+                    // Pega o texto do log e filtra apenas as linhas de resultado
+                    String[] linhas = log.split("\n");
+                    for (String linha : linhas) {
+                        // Salva apenas linhas que contêm o resultado (filtra cabeçalhos)
+                        if (linha.contains("->")) {
+                            writer.println(linha);
+                        }
+                    }
+                    writer.close();
+                    JOptionPane.showMessageDialog(this, "Arquivo salvo com sucesso!");
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this, "Erro ao salvar: " + ex.getMessage());
                 }
             }
         });

@@ -1,0 +1,8 @@
+abb: não-aceita
+aabb: aceita
+babb: aceita
+ab: não-aceita
+bba: não-aceita
+aaaaabb: aceita
+bab: não-aceita
+ε: não-aceita
