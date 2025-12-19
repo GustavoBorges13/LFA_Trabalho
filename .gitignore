@@ -1,0 +1,19 @@
+# Pastas de compilação
+bin/
+bin_vscode/
+build_tmp/
+
+# Arquivos temporários e do sistema
+.DS_Store
+*.class
+*.log
+
+# Configurações de IDE (VS Code, Eclipse)
+.vscode/
+.settings/
+.classpath
+.project
+*.launch
+
+# Opcional: Se você NÃO quiser enviar o .jar compilado, descomente a linha abaixo:
+# *.jar

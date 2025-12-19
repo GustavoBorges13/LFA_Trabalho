@@ -1,0 +1,7 @@
+ab
+cab
+aaab
+a
+b
+ba
+abab
